@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="90" viewBox="0 0 820 90" fill="none">
+  <style>
+    .t {
+      font-family: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+      font-size: 24px;
+      font-weight: 500;
+      fill: #7C7687;
+    }
+
+    /* Soft fade-out before looping cleanly */
+    .stage {
+      animation: loopFade 7s linear infinite;
+    }
+    @keyframes loopFade {
+      0%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+
+    /* Line 1: 18 chars * 14px = 252px, centered at x=284 */
+    .clip1 {
+      animation: type1 7s steps(18, end) infinite;
+    }
+    @keyframes type1 {
+      0%   { width: 0px; }
+      24%  { width: 252px; }
+      100% { width: 252px; }
+    }
+
+    .cur1 {
+      animation: cur1Move 7s steps(18, end) infinite, cur1Vis 7s linear infinite, blink 0.7s step-end infinite;
+    }
+    @keyframes cur1Move {
+      0%   { transform: translateX(0px); }
+      24%  { transform: translateX(252px); }
+      100% { transform: translateX(252px); }
+    }
+    @keyframes cur1Vis {
+      0%, 29.9% { opacity: 1; }
+      30%, 100% { opacity: 0; }
+    }
+
+    /* Line 2: 28 chars * 14px = 392px, centered at x=214 */
+    .clip2 {
+      animation: type2 7s steps(28, end) infinite;
+    }
+    @keyframes type2 {
+      0%, 30% { width: 0px; }
+      68%     { width: 392px; }
+      100%    { width: 392px; }
+    }
+
+    .cur2 {
+      animation: cur2Move 7s steps(28, end) infinite, cur2Vis 7s linear infinite, blink 0.7s step-end infinite;
+    }
+    @keyframes cur2Move {
+      0%, 30% { transform: translateX(0px); }
+      68%     { transform: translateX(392px); }
+      100%    { transform: translateX(392px); }
+    }
+    @keyframes cur2Vis {
+      0%, 29.9% { opacity: 0; }
+      30%, 88%  { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+
+    @keyframes blink {
+      0%, 49%  { fill-opacity: 1; }
+      50%, 100% { fill-opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="c1">
+      <rect class="clip1" x="284" y="6" width="0" height="36" />
+    </clipPath>
+    <clipPath id="c2">
+      <rect class="clip2" x="214" y="44" width="0" height="38" />
+    </clipPath>
+  </defs>
+
+  <g class="stage">
+    <!-- Line 1 (18 chars, exact 252px advance) -->
+    <text class="t" x="284" y="34" textLength="252" lengthAdjust="spacing" clip-path="url(#c1)">hello, i'm alysa ✦</text>
+    <rect class="cur1" x="284" y="13" width="2" height="25" rx="1" fill="#7C7687" />
+
+    <!-- Line 2 (28 chars, exact 392px advance) -->
+    <text class="t" x="214" y="70" textLength="392" lengthAdjust="spacing" clip-path="url(#c2)">somewhere between curiosity.</text>
+    <rect class="cur2" x="214" y="49" width="2" height="25" rx="1" fill="#7C7687" />
+  </g>
+</svg>
